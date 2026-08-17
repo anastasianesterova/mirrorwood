@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Ear of Mirrorwood</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">✣</span>
+    <span>THE EAR OF MIRRORWOOD</span>
+  </div>
+  <div class="live-status">
+    <span class="live-dot"></span>
+    <span>LIVE GATHERING · <b id="headerRoom">GROVE-01</b></span>
+  </div>
+</header>
+
+<nav class="journey-nav">
+  <button class="journey-item active" data-scene="-1"><span>00</span> JOIN MIRRORWOOD</button>
+  <button class="journey-item" data-scene="0"><span>01</span> THE THRESHOLD</button>
+  <button class="journey-item" data-scene="1"><span>02</span> SHARE YOUR SIGNAL</button>
+  <button class="journey-item" data-scene="2"><span>03</span> THE FOREST HEARS</button>
+  <button class="journey-item" data-scene="3"><span>04</span> FOREST ORCHESTRA</button>
+  <button class="journey-item" data-scene="4"><span>05</span> THE MIRROR</button>
+  <button class="journey-item" data-scene="5"><span>06</span> ENTER MIRRORWOOD</button>
+</nav>
+
+<section id="join" class="join-layout">
+  <aside class="join-side left-rule">
+    <div class="mono-label">THE GATHERING</div>
+    <div class="join-preview">
+      <div class="avatar">?</div>
+      <div>
+        <b>Waiting for a voice</b>
+        <small>not yet connected</small>
+      </div>
+    </div>
+    <p class="small-copy">A gathering can grow to 12 distinct voices.</p>
+  </aside>
+
+  <main class="join-center">
+    <div class="mono-label centered">JOIN MIRRORWOOD · SHARED GATHERING</div>
+    <h1>Before the forest can hear you,<br>it needs to know you are here.</h1>
+    <p class="lead">Enter a name and gathering code. Your voice will become part of a shared living composition.</p>
+
+    <div class="join-form">
+      <label>Your name</label>
+      <input id="nameInput" placeholder="Enter your name" maxlength="30" />
+      <label>Gathering code</label>
+      <div class="code-row">
+        <input id="roomInput" placeholder="GROVE-01" maxlength="20" />
+        <button id="randomRoom" class="text-button">GENERATE ↗</button>
+      </div>
+      <div class="join-actions">
+        <button id="joinBtn" class="solid-button">Enter the gathering →</button>
+        <button id="demoBtn" class="outline-button">Solo demo</button>
+      </div>
+      <p class="privacy">Microphone audio is analyzed locally in this prototype and is not stored.</p>
+    </div>
+  </main>
+
+  <aside class="join-side right-rule">
+    <div class="mono-label">FOREST VOICES</div>
+    <div class="voice-ghost"></div>
+    <p class="forest-quote">The forest hears difference before it hears harmony.</p>
+  </aside>
+</section>
+
+<section id="experience" class="experience-layout hidden">
+  <aside class="gathering-panel left-rule">
+    <div class="mono-label">THE GATHERING</div>
+    <div id="peopleList"></div>
+    <div class="presence-line"><span class="live-dot"></span><b id="presenceCount">1/12</b>&nbsp; voices present</div>
+    <button id="addDemoPerson" class="text-button demo-add">+ ADD DEMO VOICE</button>
+  </aside>
+
+  <main class="center-stage">
+    <div class="mono-label centered" id="sceneLabel"></div>
+    <h2 id="sceneTitle"></h2>
+    <p id="sceneSub" class="scene-sub"></p>
+
+    <div class="ear-wrap">
+      <div id="ear" class="ear">
+        <div class="ear-ridge ridge-a"></div>
+        <div class="ear-ridge ridge-b"></div>
+        <div class="ear-ridge ridge-c"></div>
+        <div class="ear-core">
+          <div id="animalCluster" class="animal-cluster"></div>
+        </div>
+      </div>
+      <div class="orbit orbit-a"></div>
+      <div class="orbit orbit-b"></div>
+      <div class="orbit orbit-c"></div>
+    </div>
+
+    <blockquote id="forestMessage"></blockquote>
+
+    <div class="primary-actions">
+      <button id="scenePrimary" class="solid-button">Begin the listening →</button>
+    </div>
+
+    <div class="resonance-box">
+      <div class="res-line">
+        <span>COLLECTIVE RESONANCE</span>
+        <b id="resNum">0%</b>
+      </div>
+      <div class="res-track"><div id="resFill"></div></div>
+      <div class="res-controls">
+        <button id="pulseBtn" class="text-button">START FOREST PULSE</button>
+        <button id="simulateBtn" class="text-button">SIMULATE GROUP</button>
+        <button id="boostBtn" class="text-button">+20% DEMO</button>
+      </div>
+    </div>
+
+    <section id="story" class="story-panel"></section>
+  </main>
+
+  <aside class="voice-panel right-rule">
+    <div class="mono-label">FOREST VOICES</div>
+    <div id="voiceRows"></div>
+
+    <div class="self-voice">
+      <div class="self-head">
+        <div>
+          <small>THIS IS HOW THE FOREST HEARS</small>
+          <b id="selfName">You</b>
+        </div>
+        <span id="signalState">WAITING</span>
+      </div>
+      <canvas id="wave" width="560" height="145"></canvas>
+      <div class="freq-meta">
+        <span><small>ENERGY</small><b id="energyVal">0.00</b></span>
+        <span><small>FREQUENCY</small><b id="freqVal">— Hz</b></span>
+        <span><small>ALIGNMENT</small><b id="alignVal">—</b></span>
+      </div>
+      <button id="micBtn" class="outline-button full-width">Enable microphone</button>
+      <p id="micNote" class="privacy">Microphone is off.</p>
+    </div>
+  </aside>
+</section>
+
+<footer class="status-footer">
+  <span id="footerLeft">the forest is listening.</span>
+  <span class="handle"></span>
+  <span id="footerRight">shared gathering connected</span>
+</footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
